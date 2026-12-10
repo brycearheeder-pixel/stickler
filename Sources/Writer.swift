@@ -88,6 +88,7 @@ final class Writer {
               ((info["TotalSize"] as? Int64) ?? Int64((info["TotalSize"] as? Int) ?? 0)) == drive.size else {
             throw RufusError("The USB drive '\(drive.name)' is not connected any more (it may have been unplugged, ejected, or swapped for another one).\n\nPlug it back in, choose it again under Device, and press START.")
         }
+        if (info["WritableMedia"] as? Bool) == false { uprintf("The drive reports read-only media"); throw RufusError(Drives.readOnlyHelp) }
         let parts = ((plistTool(DISKUTIL, ["list", "-plist", drive.id])?["AllDisksAndPartitions"] as? [[String: Any]])?.first?["Partitions"] as? [[String: Any]]) ?? []
         let mounts = parts.compactMap { $0["MountPoint"] as? String }.filter { !$0.isEmpty }
         var last = ""
@@ -101,6 +102,9 @@ final class Writer {
             last = r.output.trimmingCharacters(in: .whitespacesAndNewlines)
             if attempt == 1 || attempt % 5 == 0 { uprintf("Unmount attempt \(attempt) failed: \(last)") }
             if Date() > deadline { break }
+            // A failing stick often drops off the bus or flips to read-only while we wait
+            guard let now = plistTool(DISKUTIL, ["info", "-plist", drive.id]) else { uprintf("The drive disconnected"); throw RufusError(Drives.goneHelp) }
+            if (now["WritableMedia"] as? Bool) == false { uprintf("The drive switched to read-only"); throw RufusError(Drives.readOnlyHelp) }
             // storagekitd (Disk Utility's service) blocks unmounting while Disk Utility is open, or while macOS is still
             // checking a stick that was just plugged in (common for FAT sticks pulled from a PC without ejecting).
             let du = !NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.DiskUtility").isEmpty

@@ -14,7 +14,7 @@ When it has finished writing, Stickler reads the whole drive back and checks eve
 
 ## Download
 
-Get **Stickler-1.0.0-macOS.zip** from the [Releases page](../../releases/latest), unzip it, and move **Stickler** to your Applications folder.
+Get the latest **Stickler-…-macOS.zip** from the [Releases page](../../releases/latest), unzip it, and move **Stickler** to your Applications folder.
 
 - Runs on Apple Silicon and Intel Macs, macOS 13 Ventura or later.
 - **First launch:** Stickler is free and open source, so it isn't notarised by Apple. macOS will refuse to open it the first time. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the Stickler message. (On older macOS: right-click Stickler → Open.)
@@ -37,6 +37,13 @@ Get **Stickler-1.0.0-macOS.zip** from the [Releases page](../../releases/latest)
 
 If macOS asks whether Stickler may access files on a removable volume, click **Allow**.
 
+### Troubleshooting
+
+- **"This USB drive is read-only" / the drive is marked READ-ONLY.** The stick has write-protected itself. Most USB sticks (SanDisk ones especially) lock themselves read-only for good when their memory starts to fail. Nothing can unlock this, on a Mac or a PC, so use another drive.
+- **"Waiting for macOS to finish with the USB drive…"** macOS is still checking a stick you've just plugged in, or Disk Utility is open. Stickler waits up to 2 minutes; quit Disk Utility if it's open.
+- **The drive keeps disappearing.** Plug it straight into the Mac rather than through a hub. If it still drops out, the stick is probably failing.
+- Every step is logged in `~/Library/Logs/Stickler.log` (also shown under the log button next to START).
+
 ## What Stickler does, step by step
 
 | Step | Stickler on macOS | Where it comes from in Rufus |
@@ -57,7 +64,7 @@ If macOS asks whether Stickler may access files on a removable volume, click **A
 
 ## Testing status
 
-Version 1.0.0 was tested on an Intel Mac running macOS 26 with the official Windows 11 24H2 ISO (English, x64). The ISO was written to 16 GB virtual USB drives with both GPT and MBR, and independently checked: partition table and checksums, file-system check, every file against the ISO, and all 11 Windows editions in the split image. The Apple Silicon build is compiled from the same code but hasn't been run on Apple Silicon hardware yet. Reports from real machines are very welcome: please open an issue.
+Version 1.0 was tested on an Intel Mac running macOS 26 with the official Windows 11 24H2 ISO (English, x64). The ISO was written to 16 GB virtual USB drives with both GPT and MBR, and independently checked: partition table and checksums, file-system check, every file against the ISO, and all 11 Windows editions in the split image. The Apple Silicon build is compiled from the same code but hasn't been run on Apple Silicon hardware yet. Reports from real machines are very welcome: please open an issue.
 
 ## Build from source
 

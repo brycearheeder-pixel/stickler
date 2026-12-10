@@ -35,7 +35,7 @@ final class Model: ObservableObject {
     init() {
         Model.current = self
         Log.shared.onLine = { [weak self] l in DispatchQueue.main.async { self?.logText += l + "\n" } }
-        uprintf("Stickler 1.0 — a macOS port of Rufus 4.16 — macOS \(ProcessInfo.processInfo.operatingSystemVersionString)")
+        uprintf("Stickler 1.0.1 — a macOS port of Rufus 4.16 — macOS \(ProcessInfo.processInfo.operatingSystemVersionString)")
         if let d = UserDefaults.standard.data(forKey: "wue"), let o = try? JSONDecoder().decode(WUEOptions.self, from: d) { wue = o }
         refreshDrives()
         timer = Timer.scheduledTimer(withTimeInterval: 2.5, repeats: true) { [weak self] _ in self?.refreshDrives() }
@@ -105,6 +105,7 @@ final class Model: ObservableObject {
 
     func start() {
         guard let d = drive else { return }
+        if d.readOnly { alert = AlertItem(title: "This USB drive is read-only", message: Drives.readOnlyHelp); return }
         if let img = image, bootType == .image, Drives.wholeDisk(of: img.url.path) == d.id {
             alert = AlertItem(title: "Unsupported image location", message: "You cannot use an image that is located on the target drive, since that drive is going to be completely erased.")
             return

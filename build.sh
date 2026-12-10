@@ -3,7 +3,7 @@
 # Needs only Xcode or the Command Line Tools (xcode-select --install).
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=1.0.0
+VERSION=1.0.1
 WIMLIB=1.14.5
 WIMLIB_SHA256=84221a3abd5b91228f15f8e6065c335a336237b5738197b75bf419eea561a194
 APP="dist/Stickler.app"

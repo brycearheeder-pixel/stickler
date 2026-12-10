@@ -9,9 +9,10 @@ struct USBDrive: Identifiable, Hashable {
     let busProtocol: String
     let removable: Bool
     let volumeNames: [String]
+    var readOnly = false
     var label: String {
         let vol = volumeNames.first.map { "\($0) — " } ?? ""
-        return "\(vol)\(name) (\(id)) [\(sizeString(size))]"
+        return "\(vol)\(name) (\(id)) [\(sizeString(size))]\(readOnly ? " — READ-ONLY" : "")"
     }
 }
 
@@ -19,6 +20,9 @@ enum Drives {
     /// Lists external drives that Rufus would show.
     /// - includeHardDrives: like Rufus' "List USB Hard Drives" (otherwise big, non-removable USB disks are hidden).
     /// - includeDiskImages: test mode only (virtual disks made with hdiutil).
+    static let readOnlyHelp = "This USB drive is write-protected (read-only), so nothing can be written to it.\n\nMost USB sticks have no lock switch: when a stick (SanDisk ones especially) detects that its memory is wearing out, it locks itself read-only for good to protect your data. It can't be unlocked, on a Mac or on a PC.\n\nPlease use another USB drive of 8 GB or more."
+    static let goneHelp = "The USB drive disconnected while Stickler was working, so nothing usable was written.\n\nPlug it in firmly (straight into the Mac, not through a hub) and try again. If it keeps disconnecting, the stick is probably failing: use another USB drive of 8 GB or more."
+
     static func list(includeHardDrives: Bool = false, includeDiskImages: Bool = false, excluding excludedDisk: String? = nil) -> [USBDrive] {
         guard let p = plistTool(DISKUTIL, ["list", "-plist", "external"]),
               let disks = p["AllDisksAndPartitions"] as? [[String: Any]] else { return [] }
@@ -39,15 +43,15 @@ enum Drives {
             if size <= 0 { continue }                              // empty card reader
             let removable = (info["Removable"] as? Bool ?? false) || (info["RemovableMedia"] as? Bool ?? false)
             if !includeHardDrives && !isImage && !removable && size > 256_000_000_000 { continue }
-            // a disk holding the macOS system or a read-only image (e.g. the mounted ISO) is never a target
-            if (info["WritableMedia"] as? Bool) == false { continue }
+            // Read-only media stays in the list (marked), so a write-protected or worn-out stick gets a clear explanation
+            let readOnly = (info["WritableMedia"] as? Bool) == false
             var vols: [String] = []
             for part in (d["Partitions"] as? [[String: Any]] ?? []) + (d["APFSVolumes"] as? [[String: Any]] ?? []) {
                 if let v = part["VolumeName"] as? String, !v.isEmpty, v != "EFI" { vols.append(v) }
             }
             let name = (info["MediaName"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? (info["IORegistryEntryName"] as? String ?? "USB drive")
             out.append(USBDrive(id: id, name: name.trimmingCharacters(in: .whitespaces), size: size, isDiskImage: isImage,
-                                busProtocol: proto, removable: removable, volumeNames: vols))
+                                busProtocol: proto, removable: removable, volumeNames: vols, readOnly: readOnly))
         }
         return out
     }
