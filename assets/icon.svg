@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3b8f"/><stop offset="0.55" stop-color="#1468b8"/><stop offset="1" stop-color="#0aa5c8"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9eef5"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e3"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c96a3"/><stop offset="0.45" stop-color="#eef2f6"/><stop offset="1" stop-color="#7d8794"/></linearGradient>
+    <linearGradient id="tick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd26b"/><stop offset="1" stop-color="#17a34a"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#06163d" flood-opacity=".45"/></filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="412" rx="186" fill="#fff" opacity=".07"/>
+  <g transform="rotate(-28 512 540)" filter="url(#sh)">
+    <rect x="432" y="215" width="160" height="150" rx="14" fill="url(#metal)"/>
+    <rect x="466" y="250" width="34" height="34" rx="5" fill="#4b5563"/><rect x="524" y="250" width="34" height="34" rx="5" fill="#4b5563"/>
+    <rect x="392" y="350" width="240" height="440" rx="44" fill="url(#body)"/>
+    <rect x="392" y="350" width="240" height="40" rx="20" fill="#c3ccd8" opacity=".6"/>
+    <g transform="translate(512 560)">
+      <rect x="-78" y="-78" width="74" height="74" rx="6" fill="#0a84d8"/><rect x="4" y="-78" width="74" height="74" rx="6" fill="#0a84d8"/>
+      <rect x="-78" y="4" width="74" height="74" rx="6" fill="#0a84d8"/><rect x="4" y="4" width="74" height="74" rx="6" fill="#0a84d8"/>
+    </g>
+  </g>
+  <g filter="url(#sh)">
+    <circle cx="712" cy="712" r="138" fill="#fff"/>
+    <circle cx="712" cy="712" r="118" fill="url(#tick)"/>
+    <path d="M652 714 l44 44 l86 -96" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
